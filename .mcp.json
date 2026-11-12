@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bcd": {
+      "type": "http",
+      "url": "https://bcd.snack-wrap.com/mcp"
+    }
+  }
+}
