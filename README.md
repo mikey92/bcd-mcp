@@ -1,4 +1,4 @@
-# BCD (Bridge Control Delegate)
+# BCD: Remote Computer Control
 
 <img src="logo.png" width="96" alt="BCD">
 
