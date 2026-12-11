@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.snack-wrap.bcd/bcd",
   "title": "BCD: Remote Computer Control",
-  "description": "Use your Mac, Windows or Linux computer from ChatGPT, Claude or Codex: files, commands, documents.",
-  "version": "0.7.2",
+  "description": "Use your Mac, Windows or Linux PC (local agent): files, commands, docs, browser & desktop apps.",
+  "version": "0.7.3",
   "websiteUrl": "https://bcd.snack-wrap.com",
   "remotes": [
     {

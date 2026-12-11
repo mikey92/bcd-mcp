@@ -2,7 +2,7 @@
 
 <img src="logo.png" width="96" alt="BCD">
 
-BCD lets ChatGPT, Claude and other MCP clients work on a computer you own: read and edit files, run shell commands, work with PDFs, Word documents and spreadsheets, drive a browser and Mac apps. It works from the AI app on your phone too, so you can ask for something on your computer at home while you are out.
+BCD lets ChatGPT, Codex, Gemini and other MCP clients work on a computer you own: read and edit files, run shell commands, work with PDFs, Word documents and spreadsheets, drive a browser, and control Mac and Windows apps. It works from the AI app on your phone too, so you can ask for something on your computer at home while you are out.
 
 - Website: https://bcd.snack-wrap.com
 - MCP endpoint: `https://bcd.snack-wrap.com/mcp` (Streamable HTTP, OAuth)
@@ -12,7 +12,7 @@ This repository holds the connection files for MCP clients. BCD itself is a host
 
 ## How it works
 
-1. You install the BCD agent on a Mac, Windows (beta) or Linux computer. It runs in the background and connects out to BCD; no ports are opened on your computer.
+1. You install the BCD agent on a Mac, Windows or Linux computer. It runs in the background and connects out to BCD; no ports are opened on your computer.
 2. You add the MCP endpoint to your AI app and sign in with your BCD account.
 3. The AI app calls BCD's tools, and the agent runs them on your computer. A new computer starts read-only; writing files, running commands, controlling apps and the clipboard are each turned on by you in the dashboard.
 
@@ -39,6 +39,14 @@ A browser page opens to approve the computer. The agent starts again by itself w
 **Claude (web, desktop, phone)**: Settings → Connectors → Add custom connector. Name `BCD`, address `https://bcd.snack-wrap.com/mcp`. Step by step: https://bcd.snack-wrap.com/help/connect-claude
 
 **ChatGPT**: add the BCD app, or in Developer mode (Settings → Apps → Advanced settings) create an app with the address `https://bcd.snack-wrap.com/mcp` and keep OAuth.
+
+**Gemini (web Developer Mode)**: Settings → Developer Mode → Create new with `https://bcd.snack-wrap.com/mcp`. Step by step: https://bcd.snack-wrap.com/help/connect-gemini
+
+**Codex CLI**
+
+```bash
+codex mcp add bcd --url https://bcd.snack-wrap.com/mcp
+```
 
 **Claude Code**
 
@@ -88,14 +96,15 @@ Every client opens the BCD sign-in page the first time; there is no API key to c
 
 ## Tools
 
-About 90 tools, grouped: files (read, write, search, move, copy), shell commands and long-running processes, PDF, Word and spreadsheet reading and editing, a browser (open, click, type, read), Mac apps through accessibility, screenshots, the clipboard, saved workflows and schedules, and iOS builds on a Mac. The full list with parameters: https://bcd.snack-wrap.com/llms-full.txt
+120 tools, grouped: files (read, write, search, move, copy), shell commands and long-running processes, PDF, Word and spreadsheet reading and editing, a browser (open, click, type, read), Mac and Windows apps through native accessibility and UI automation, screenshots, the clipboard, saved workflows and schedules, and iOS builds on a Mac. The full list with parameters: https://bcd.snack-wrap.com/llms-full.txt
 
 ## Plans
 
-Free covers one computer and 20,000 tool calls a month. Paid plans add computers and calls: https://bcd.snack-wrap.com/pricing
+Free covers one computer and 7,500 tool calls a month (new accounts start with a two-week free trial of Personal). Paid plans add computers and unlimited tool calls: https://bcd.snack-wrap.com/pricing
 
 ## Help
 
+- Connect Codex, Cursor, Windsurf, Gemini CLI and other coding apps: https://bcd.snack-wrap.com/help/connect-coding-apps
 - A computer shows as offline: https://bcd.snack-wrap.com/help/computer-not-found
 - Security: https://bcd.snack-wrap.com/security
 - Privacy: https://bcd.snack-wrap.com/privacy
