@@ -2,6 +2,11 @@
 
 <img src="logo.png" width="96" alt="BCD">
 
+[![Add to ChatGPT](https://img.shields.io/badge/ChatGPT-Add_BCD_Plugin-10a37f?style=flat-square)](https://chatgpt.com/plugins/plugin_asdk_app_6aa078b2ea008191b4daa48f424d8030)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-1--Click_Install_MCP-000000?style=flat-square)](https://cursor.com/install-mcp?name=BCD&config=eyJ1cmwiOiJodHRwczovL2JjZC5zbmFjay13cmFwLmNvbS9tY3AifQ%3D%3D)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-1--Click_Install_MCP-007ACC?style=flat-square)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bcd%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fbcd.snack-wrap.com%252Fmcp%2522%257D)
+[![Glama MCP Score](https://glama.ai/mcp/connectors/com.snack-wrap.bcd/bcd/badges/score.svg)](https://glama.ai/mcp/connectors/com.snack-wrap.bcd/bcd)
+
 BCD lets ChatGPT, Codex, Gemini and other MCP clients work on a computer you own: read and edit files, run shell commands, work with PDFs, Word documents and spreadsheets, drive a browser, and control Mac and Windows apps. It works from the AI app on your phone too, so you can ask for something on your computer at home while you are out.
 
 - Website: https://bcd.snack-wrap.com
@@ -9,6 +14,31 @@ BCD lets ChatGPT, Codex, Gemini and other MCP clients work on a computer you own
 - Official MCP Registry name: `com.snack-wrap.bcd/bcd`
 
 This repository holds the connection files for MCP clients. BCD itself is a hosted service plus a small agent you install on your computer; its source is not in this repository.
+
+## Quickstart CLI (`npx` or Homebrew)
+
+```bash
+npx bcd-mcp
+npx bcd-mcp connect cursor
+npx bcd-mcp connect vscode
+npx bcd-mcp doctor
+```
+
+Or install on macOS / Linux via Homebrew:
+
+```bash
+brew install mikey92/bcd/bcd
+bcd-mcp doctor
+```
+
+## Local stdio MCP vs BCD Remote MCP
+
+| Capability | Local stdio MCP (e.g. Desktop Commander) | BCD (`https://bcd.snack-wrap.com/mcp`) |
+| :--- | :--- | :--- |
+| Works from **ChatGPT web & mobile AI apps** | No (local stdio only on same desktop) | **Yes** (Streamable HTTP + OAuth 2.1, 0 open ports) |
+| Default permission posture | Full shell access on launch | **Read-only start** (per-device toggles in dashboard) |
+| Multi-computer switching | Single local machine | **Mac + Windows 10/11 + Linux** on one account |
+| Native Office / iWork / Xcode tools | Generic shell scripts | **120+ structured tools** (PDF, Word, Excel, Keynote/Pages/Numbers, UI automation, Xcode) |
 
 ## How it works
 

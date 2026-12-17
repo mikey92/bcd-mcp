@@ -1,0 +1,39 @@
+{
+  "name": "bcd-mcp",
+  "version": "0.7.3",
+  "description": "Official CLI helper and connection launcher for BCD: Remote Computer Control MCP server (Mac, Windows, Linux).",
+  "type": "module",
+  "bin": {
+    "bcd-mcp": "./bin/bcd-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "remote-mcp",
+    "computer-control",
+    "local-files",
+    "chatgpt",
+    "cursor",
+    "vscode",
+    "codex",
+    "gemini",
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "homepage": "https://bcd.snack-wrap.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikey92/bcd-mcp.git"
+  },
+  "bugs": {
+    "url": "https://bcd.snack-wrap.com/support"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node ./test/cli-test.mjs"
+  }
+}
