@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Official zero-dependency CLI helper for BCD: Remote Computer Control (https://bcd.snack-wrap.com).
+// Official zero-dependency CLI helper for BCD: Remote Computer Control (https://usebcd.com).
 import { execFileSync } from 'node:child_process';
 import process from 'node:process';
 
-const BASE_URL = 'https://bcd.snack-wrap.com';
-const MCP_URL = `${BASE_URL}/mcp`;
-const DIRECTORY_MCP_URL = `${BASE_URL}/mcp/directory`;
-const GUIDE_URL = `${BASE_URL}/guides/mcp-connector`;
+const AUTH_BASE_URL = 'https://bcd.snack-wrap.com';
+const WEBSITE_URL = 'https://usebcd.com';
+const MCP_URL = `${AUTH_BASE_URL}/mcp`;
+const DIRECTORY_MCP_URL = `${AUTH_BASE_URL}/mcp/directory`;
+const GUIDE_URL = `${WEBSITE_URL}/guides/mcp-connector`;
 const CHATGPT_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6aa078b2ea008191b4daa48f424d8030';
 const CURSOR_URL = 'https://cursor.com/install-mcp?name=BCD&config=' + encodeURIComponent(Buffer.from(JSON.stringify({ url: MCP_URL })).toString('base64'));
 const VSCODE_DEEPLINK = 'vscode:mcp/install?' + encodeURIComponent(JSON.stringify({ name: 'bcd', type: 'http', url: MCP_URL }));
@@ -14,9 +15,10 @@ const VSCODE_URL = 'https://vscode.dev/redirect?url=' + encodeURIComponent(VSCOD
 const GLAMA_URL = 'https://glama.ai/mcp/connectors/com.snack-wrap.bcd/bcd';
 
 export const ALLOWED_URLS = Object.freeze(new Set([
-  BASE_URL,
-  `${BASE_URL}/signup`,
-  `${BASE_URL}/dashboard`,
+  WEBSITE_URL,
+  AUTH_BASE_URL,
+  `${AUTH_BASE_URL}/signup`,
+  `${AUTH_BASE_URL}/dashboard`,
   GUIDE_URL,
   CHATGPT_URL,
   CURSOR_URL,
@@ -49,9 +51,9 @@ function printHelp() {
   console.log([
     'BCD: Remote Computer Control - MCP Connection Helper',
     '',
-    `  Website:       ${BASE_URL}`,
+    `  Website:       ${WEBSITE_URL}`,
     `  MCP Endpoint:  ${MCP_URL} (Streamable HTTP + OAuth 2.1)`,
-    `  Scoped (39t):  ${DIRECTORY_MCP_URL} (read-only start, local files & Office/PDF)`,
+    `  Scoped (39t):  ${DIRECTORY_MCP_URL} (read-only start, local files, Excel, Word & PDF)`,
     '',
     '1. Install the background agent on this computer (0 open ports, starts read-only):',
     `   ${installLine}`,
@@ -70,7 +72,7 @@ function printHelp() {
 }
 
 async function runDoctor() {
-  const cardUrl = `${BASE_URL}/.well-known/mcp.json`;
+  const cardUrl = `${AUTH_BASE_URL}/.well-known/mcp.json`;
   try {
     const res = await fetch(cardUrl, {
       headers: { accept: 'application/json' },
@@ -161,8 +163,8 @@ if (isMain) {
   } else if (cmd === 'connect') {
     connectClient(positional[1], { dryRun });
   } else if (cmd === 'open') {
-    console.log(`Opening ${BASE_URL}/dashboard`);
-    if (!dryRun) try { openSafeUrl(`${BASE_URL}/dashboard`); } catch {}
+    console.log(`Opening ${AUTH_BASE_URL}/dashboard`);
+    if (!dryRun) try { openSafeUrl(`${AUTH_BASE_URL}/dashboard`); } catch {}
   } else {
     console.error(`Unknown command "${cmd}". Run \`npx bcd-mcp --help\`.`);
     process.exitCode = 1;

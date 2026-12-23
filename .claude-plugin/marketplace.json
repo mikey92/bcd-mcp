@@ -1,8 +1,8 @@
 {
   "name": "bcd-mcp",
-  "description": "BCD: use your own computer from Claude.",
-  "owner": { "name": "BCD", "url": "https://bcd.snack-wrap.com" },
+  "description": "BCD: Remote Computer Control for Windows PC, Mac, Linux desktop & terminal.",
+  "owner": { "name": "BCD", "url": "https://usebcd.com" },
   "plugins": [
-    { "name": "bcd", "source": "./", "description": "Use your own Mac, Windows or Linux computer from Claude: files, shell commands, documents, a browser and Mac apps." }
+    { "name": "bcd", "source": "./", "description": "Remote computer control for your own Windows PC, Mac, or Linux desktop and terminal: local files, commands, Excel, Word, PDF, browser, and desktop apps." }
   ]
 }

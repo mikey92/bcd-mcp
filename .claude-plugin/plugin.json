@@ -1,22 +1,31 @@
 {
   "name": "bcd",
-  "displayName": "BCD",
-  "description": "Use your own Mac, Windows or Linux computer from Claude: files, shell commands, documents, a browser and Mac apps, through the BCD agent you install on it.",
+  "displayName": "BCD: Remote Computer Control",
+  "description": "Remote computer control for your own Windows PC, Mac, or Linux desktop and terminal: local files, shell and PowerShell commands, Excel, Word, and PDF documents, logged-in browser tabs, and native desktop apps.",
   "author": {
     "name": "BCD",
-    "url": "https://bcd.snack-wrap.com"
+    "url": "https://usebcd.com"
   },
-  "homepage": "https://bcd.snack-wrap.com",
+  "homepage": "https://usebcd.com",
   "repository": "https://github.com/mikey92/bcd-mcp",
   "keywords": [
     "mcp",
-    "remote",
-    "computer",
-    "files",
-    "shell",
-    "documents"
+    "remote-mcp",
+    "remote-computer",
+    "computer-control",
+    "remote-desktop",
+    "pc",
+    "mac",
+    "windows",
+    "linux",
+    "terminal",
+    "local-files",
+    "excel",
+    "word",
+    "pdf",
+    "browser"
   ],
-  "privacyPolicyUrl": "https://bcd.snack-wrap.com/privacy",
-  "version": "1.0.0",
+  "privacyPolicyUrl": "https://usebcd.com/privacy",
+  "version": "1.0.1",
   "license": "MIT"
 }

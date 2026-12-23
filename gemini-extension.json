@@ -1,7 +1,7 @@
 {
   "name": "bcd",
-  "version": "1.0.0",
-  "description": "Use your own Mac, Windows or Linux computer from Gemini CLI: files, shell commands, documents, a browser and Mac apps, through the BCD agent you install on it.",
+  "version": "1.0.1",
+  "description": "Remote computer control for your own Windows PC, Mac, or Linux desktop and terminal from Gemini CLI: local files, shell and PowerShell commands, Excel, Word, and PDF documents, logged-in browser tabs, and native desktop apps.",
   "mcpServers": {
     "bcd": {
       "httpUrl": "https://bcd.snack-wrap.com/mcp"
