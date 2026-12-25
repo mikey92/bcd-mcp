@@ -1,6 +1,6 @@
 {
   "name": "bcd-mcp",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "description": "Official CLI helper and connection launcher for BCD: Remote Computer Control MCP server (Windows PC, Mac, Linux desktop & terminal).",
   "type": "module",
   "bin": {
@@ -39,5 +39,6 @@
   },
   "scripts": {
     "test": "node ./test/cli-test.mjs"
-  }
+  },
+  "mcpName": "com.snack-wrap.bcd/bcd"
 }
