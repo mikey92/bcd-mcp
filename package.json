@@ -1,7 +1,7 @@
 {
   "name": "bcd-mcp",
   "version": "0.7.5",
-  "description": "Official CLI helper and connection launcher for BCD: Remote Computer Control MCP server (Windows PC, Mac, Linux desktop & terminal).",
+  "description": "Official CLI helper and connection launcher for BCD: Remote Computer Control MCP server (Windows PC, Mac, Linux desktop, Excel/Word/PowerPoint/PDF OCR & browser).",
   "type": "module",
   "bin": {
     "bcd-mcp": "./bin/bcd-mcp.mjs"
@@ -16,6 +16,12 @@
     "remote-pc",
     "terminal",
     "local-files",
+    "excel",
+    "powerpoint",
+    "pptx",
+    "pdf",
+    "ocr",
+    "browser-automation",
     "chatgpt",
     "cursor",
     "vscode",
