@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ALLOWED_URLS, openSafeUrl } from '../bin/bcd-mcp.mjs';
+import { ALLOWED_URLS, buildPickupStarter, normalizeHandoffRole, openSafeUrl, writeHandoffRules } from '../bin/bcd-mcp.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cli = path.join(here, '..', 'bin', 'bcd-mcp.mjs');
@@ -24,6 +25,57 @@ assert.equal(cfg.mcpServers.bcd.url, 'https://bcd.snack-wrap.com/mcp');
 for (const client of ['chatgpt', 'cursor', 'vscode', 'codex', 'gemini', 'copilot', 'antigravity', 'guides']) {
   const out = execFileSync(process.execPath, [cli, 'connect', client, '--dry-run'], { encoding: 'utf8' });
   assert.ok(out.length > 10, `connect ${client} output non-empty`);
+}
+
+// Role validation & pickup starter
+assert.equal(normalizeHandoffRole('IDE'), 'ide');
+assert.throws(() => normalizeHandoffRole('owner'), /Invalid BCD handoff role/);
+assert.throws(() => normalizeHandoffRole('bcd'), /Invalid BCD handoff role/);
+assert.throws(() => normalizeHandoffRole('../bad'), /Invalid BCD handoff role/);
+assert.match(buildPickupStarter('code'), /check_inbox\(name="code"\)/);
+
+// Symlink-safe handoff rule writer + CLI subcommands
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bcd-mcp-handoff-'));
+try {
+  const created = writeHandoffRules(tmpDir, 'all', { role: 'ide' });
+  assert.equal(created.length, 2);
+  const cursorRule = fs.readFileSync(path.join(tmpDir, '.cursor', 'rules', 'bcd-handoff.mdc'), 'utf8');
+  const copilotRule = fs.readFileSync(path.join(tmpDir, '.github', 'instructions', 'bcd-handoff.instructions.md'), 'utf8');
+  assert.match(cursorRule, /name: "ide"/);
+  assert.match(copilotRule, /workSessionId/);
+
+  // Refuses overwriting existing rule without --force
+  assert.throws(() => writeHandoffRules(tmpDir, 'cursor', { role: 'ide' }), /already exists/);
+  // Updates cleanly with force: true
+  writeHandoffRules(tmpDir, 'cursor', { role: 'code', force: true });
+  assert.match(fs.readFileSync(path.join(tmpDir, '.cursor', 'rules', 'bcd-handoff.mdc'), 'utf8'), /name: "code"/);
+
+  // Symlink protection: refuses symlinked target file AND symlinked directory
+  const outsideFile = path.join(tmpDir, 'outside.txt');
+  fs.writeFileSync(outsideFile, 'DO_NOT_CLOBBER');
+  const symProj = path.join(tmpDir, 'sym-proj');
+  fs.mkdirSync(path.join(symProj, '.cursor', 'rules'), { recursive: true });
+  fs.symlinkSync(outsideFile, path.join(symProj, '.cursor', 'rules', 'bcd-handoff.mdc'));
+  assert.throws(() => writeHandoffRules(symProj, 'cursor', { force: true }), /symbolic link/);
+  assert.equal(fs.readFileSync(outsideFile, 'utf8'), 'DO_NOT_CLOBBER');
+
+  const symDirProj = path.join(tmpDir, 'sym-dir-proj');
+  const outsideDir = path.join(tmpDir, 'outside-dir');
+  fs.mkdirSync(symDirProj);
+  fs.mkdirSync(outsideDir);
+  fs.symlinkSync(outsideDir, path.join(symDirProj, '.cursor'));
+  assert.throws(() => writeHandoffRules(symDirProj, 'cursor', { force: true }), /symbolic link/);
+
+  // CLI end-to-end: pickup + connect cursor --handoff --dry-run
+  const cliProj = path.join(tmpDir, 'cli-proj');
+  fs.mkdirSync(cliProj);
+  const pickupOut = execFileSync(process.execPath, [cli, 'pickup', '--role', 'ide'], { cwd: cliProj, encoding: 'utf8' });
+  assert.match(pickupOut, /\/pickup/);
+  const connOut = execFileSync(process.execPath, [cli, 'connect', 'cursor', '--handoff', '--role', 'ide', '--dry-run'], { cwd: cliProj, encoding: 'utf8' });
+  assert.match(connOut, /bcd-handoff\.mdc/);
+  assert.ok(fs.existsSync(path.join(cliProj, '.cursor', 'rules', 'bcd-handoff.mdc')));
+} finally {
+  fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
 const unknownClient = spawnSync(process.execPath, [cli, 'connect', 'invalid-client', '--dry-run'], { encoding: 'utf8' });
