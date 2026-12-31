@@ -21,7 +21,7 @@ for (const u of ALLOWED_URLS) {
 const cfg = JSON.parse(execFileSync(process.execPath, [cli, 'config'], { encoding: 'utf8' }));
 assert.equal(cfg.mcpServers.bcd.url, 'https://bcd.snack-wrap.com/mcp');
 
-for (const client of ['chatgpt', 'cursor', 'vscode', 'codex', 'gemini', 'guides']) {
+for (const client of ['chatgpt', 'cursor', 'vscode', 'codex', 'gemini', 'copilot', 'antigravity', 'guides']) {
   const out = execFileSync(process.execPath, [cli, 'connect', client, '--dry-run'], { encoding: 'utf8' });
   assert.ok(out.length > 10, `connect ${client} output non-empty`);
 }

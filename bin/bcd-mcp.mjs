@@ -138,12 +138,20 @@ function connectClient(rawClient, { dryRun = false } = {}) {
     console.log('Run in terminal:\n  gemini extensions install https://github.com/mikey92/bcd-mcp');
     return;
   }
+  if (client === 'copilot') {
+    console.log('Run in terminal:\n  copilot plugin install mikey92/bcd-mcp');
+    return;
+  }
+  if (client === 'antigravity' || client === 'agy') {
+    console.log('Run in terminal:\n  agy plugin install https://github.com/mikey92/bcd-antigravity-plugin');
+    return;
+  }
   if (client === 'guides' || client === 'web') {
     console.log(`Setup guide:              ${GUIDE_URL}`);
     if (!dryRun) try { openSafeUrl(GUIDE_URL); } catch {}
     return;
   }
-  console.error(`Unknown client "${client}". Supported: chatgpt, cursor, vscode, codex, gemini, guides.`);
+  console.error(`Unknown client "${client}". Supported: chatgpt, cursor, vscode, codex, gemini, copilot, antigravity, guides.`);
   process.exitCode = 1;
 }
 

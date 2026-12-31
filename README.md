@@ -19,14 +19,16 @@
 
 This repository holds the official CLI connection helper (`npx bcd-mcp`) and MCP client manifests. BCD itself is a hosted OAuth 2.1 Remote MCP relay paired with a lightweight background agent installed on your computer.
 
-## Quickstart CLI (`npx` or Homebrew)
+## Quickstart CLI (`npx` from GitHub / npm, or Homebrew)
+
+Run directly from GitHub with zero global install (Node.js 18+):
 
 ```bash
-npx bcd-mcp
-npx bcd-mcp connect chatgpt
-npx bcd-mcp connect cursor
-npx bcd-mcp connect vscode
-npx bcd-mcp doctor
+npx -y github:mikey92/bcd-mcp doctor
+npx -y github:mikey92/bcd-mcp connect cursor
+npx -y github:mikey92/bcd-mcp connect vscode
+npx -y github:mikey92/bcd-mcp connect copilot
+npx -y github:mikey92/bcd-mcp connect gemini
 ```
 
 Or install on macOS / Linux via [Homebrew](https://github.com/mikey92/homebrew-bcd):
@@ -79,7 +81,7 @@ Your browser opens to approve the computer and pick its initial permissions. The
 - **Meta Muse & Muse Code:** Guide: [usebcd.com/help/connect-muse](https://usebcd.com/help/connect-muse)
 - **Codex CLI:** `codex mcp add bcd --url https://bcd.snack-wrap.com/mcp`
 - **Cursor:** Install via [bcd-cursor-plugin](https://github.com/mikey92/bcd-cursor-plugin) or add `{ "mcpServers": { "bcd": { "url": "https://bcd.snack-wrap.com/mcp" } } }` to `~/.cursor/mcp.json`
-- **VS Code:** `code --add-mcp '{"name":"bcd","type":"http","url":"https://bcd.snack-wrap.com/mcp"}'`
+- **VS Code & GitHub Copilot CLI:** `copilot plugin install mikey92/bcd-mcp` or `code --add-mcp '{"name":"bcd","type":"http","url":"https://bcd.snack-wrap.com/mcp"}'`
 
 More IDE and CLI instructions: [usebcd.com/help/connect-coding-apps](https://usebcd.com/help/connect-coding-apps)
 
@@ -92,7 +94,7 @@ More IDE and CLI instructions: [usebcd.com/help/connect-coding-apps](https://use
 ## Security, Verification & Pricing
 
 - **Cryptographic Verification & CycloneDX 1.5 SBOM:** Every agent update is signed with Ed25519 and verified before execution. Inspect pinned public keys and live SHA-256 digests at [usebcd.com/security#verification](https://usebcd.com/security#verification) and [usebcd.com/security/sbom.json](https://usebcd.com/security/sbom.json).
-- **Plans:** 1 computer is free indefinitely (7,500 tool calls/month, no credit card; new accounts include a 14-day Personal trial for up to 3 computers). Paid plans with unlimited monthly calls start at $3.99/month: [usebcd.com/pricing](https://usebcd.com/pricing)
+- **Plans:** 1 computer is free indefinitely for core file, terminal, paginated search, and Excel/Word/PowerPoint/PDF tools (7,500 calls/month, no credit card; new accounts include a 14-day Personal trial for up to 3 computers and full browser/desktop UI automation). Paid plans with unlimited monthly calls and full automation start at $3.99/month: [usebcd.com/pricing](https://usebcd.com/pricing)
 - **Policies & Help:** [Security](https://usebcd.com/security) · [Privacy Policy](https://usebcd.com/privacy) · [Terms of Service](https://usebcd.com/terms) · [Support](https://usebcd.com/support)
 
 ## License
