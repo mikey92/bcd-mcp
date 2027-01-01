@@ -84,4 +84,14 @@ assert.equal(unknownClient.status, 1, 'unknown client exits 1');
 const unknownCmd = spawnSync(process.execPath, [cli, 'invalid-subcmd'], { encoding: 'utf8' });
 assert.equal(unknownCmd.status, 1, 'unknown subcommand exits 1');
 
+
+// Manifest presence & version sync guard
+const repoRoot = path.resolve(path.dirname(cli), '..');
+const pkgVer = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')).version;
+for (const rel of ['server.json', 'plugin.json', '.cursor-plugin/plugin.json', 'gemini-extension.json']) {
+  const m = JSON.parse(fs.readFileSync(path.join(repoRoot, rel), 'utf8'));
+  assert.equal(m.version, pkgVer, rel + ' version matches package.json');
+}
+assert.ok(fs.existsSync(path.join(repoRoot, '.vscode', 'mcp.json')), '.vscode/mcp.json exists');
+
 console.log('BCD_MCP_CLI_TEST_PASS');

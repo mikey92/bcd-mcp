@@ -1,0 +1,39 @@
+{
+  "name": "bcd",
+  "displayName": "BCD: Remote Computer Control",
+  "version": "0.7.8",
+  "description": "Connect Cursor, ChatGPT, Gemini, VS Code, GitHub Copilot & Codex to your own Windows PC, Mac, or Linux desktop and terminal over OAuth 2.1 Remote MCP: local files, shell/PowerShell, lossless Excel/Word/PowerPoint/PDF OCR with Undo, logged-in browser tabs, and native desktop apps.",
+  "author": {
+    "name": "BCD",
+    "url": "https://usebcd.com"
+  },
+  "homepage": "https://usebcd.com",
+  "repository": "https://github.com/mikey92/bcd-mcp",
+  "privacyPolicyUrl": "https://usebcd.com/privacy",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "remote-mcp",
+    "remote-computer",
+    "computer-control",
+    "cursor",
+    "chatgpt",
+    "gemini",
+    "vscode",
+    "copilot",
+    "codex",
+    "antigravity",
+    "windows",
+    "macos",
+    "linux",
+    "excel",
+    "pdf",
+    "ocr",
+    "browser-automation"
+  ],
+  "mcpServers": {
+    "bcd": {
+      "url": "https://bcd.snack-wrap.com/mcp"
+    }
+  }
+}

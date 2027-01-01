@@ -1,6 +1,6 @@
 {
   "name": "bcd",
-  "version": "1.0.1",
+  "version": "0.7.8",
   "description": "Remote computer control for your own Windows PC, Mac, or Linux desktop and terminal from Gemini CLI: local files, shell and PowerShell commands, Excel, Word, and PDF documents, logged-in browser tabs, and native desktop apps.",
   "mcpServers": {
     "bcd": {

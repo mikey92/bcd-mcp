@@ -3,7 +3,7 @@
   "name": "com.snack-wrap.bcd/bcd",
   "title": "BCD: Remote Computer Control",
   "description": "Remote PC, Mac, Linux desktop & terminal: local files, Excel, Word, PDF, browser & native apps.",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "websiteUrl": "https://usebcd.com",
   "remotes": [
     {

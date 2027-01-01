@@ -1,6 +1,6 @@
 {
   "name": "bcd-mcp",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "Official CLI helper and connection launcher for BCD: Remote Computer Control MCP server (Windows PC, Mac, Linux desktop, Excel/Word/PowerPoint/PDF OCR & browser).",
   "type": "module",
   "bin": {
