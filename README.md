@@ -19,16 +19,16 @@
 
 This repository holds the official CLI connection helper (`npx bcd-mcp`) and MCP client manifests. BCD itself is a hosted OAuth 2.1 Remote MCP relay paired with a lightweight background agent installed on your computer.
 
-## Quickstart CLI (`npx` from GitHub / npm, or Homebrew)
+## Quickstart CLI (`npx` from npm, or Homebrew)
 
-Run directly from GitHub with zero global install (Node.js 18+):
+Run directly from npm with zero global install (Node.js 18+):
 
 ```bash
-npx -y github:mikey92/bcd-mcp doctor
-npx -y github:mikey92/bcd-mcp connect cursor
-npx -y github:mikey92/bcd-mcp connect vscode
-npx -y github:mikey92/bcd-mcp connect copilot
-npx -y github:mikey92/bcd-mcp connect gemini
+npx -y bcd-mcp doctor
+npx -y bcd-mcp connect cursor
+npx -y bcd-mcp connect vscode
+npx -y bcd-mcp connect copilot
+npx -y bcd-mcp connect gemini
 ```
 
 Or install on macOS / Linux via [Homebrew](https://github.com/mikey92/homebrew-bcd):
